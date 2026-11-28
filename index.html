@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern Library: DSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--ink:#14213d;--mute:#5b6784;--line:#d5dce8;--acc:#2f5bea;--hi:#ffb703;--ok:#1f9d6b;--bad:#d64545;--code:#0f1a33;--codeink:#dbe5ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--panel:#172036;--ink:#e8edf9;--mute:#98a3bf;--line:#2a3652;--acc:#7a9bff;--code:#0a1020;--codeink:#dbe5ff}}
+:root[data-theme="dark"]{--bg:#0e1424;--panel:#172036;--ink:#e8edf9;--mute:#98a3bf;--line:#2a3652;--acc:#7a9bff;--code:#0a1020;--codeink:#dbe5ff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh;max-width:1200px;margin:0 auto}
+nav{padding:24px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:10px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+nav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--panel)}nav button.on{background:var(--acc);color:#fff}
+nav .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);flex:none}nav .done .dot{background:var(--ok);border-color:var(--ok)}
+nav .sp{margin:12px 0 4px;border-top:1px solid var(--line)}
+main{padding:28px clamp(16px,4vw,40px) 60px;min-width:0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 6px}
+h3{font-size:16px;margin:26px 0 8px;font-weight:600}
+.tag{color:var(--mute);margin:0 0 18px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+pre{background:var(--code);color:var(--codeink);padding:16px;border-radius:12px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.viz{display:flex;gap:6px;flex-wrap:wrap;padding:18px 0 8px}
+.cell{width:46px;height:46px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:600;position:relative;background:var(--panel);transition:all .2s}
+.cell.in{background:var(--hi);border-color:var(--hi);color:#14213d}.cell.p{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.cell.out{opacity:.35}.cell.found{background:var(--ok);border-color:var(--ok);color:#fff}
+.cell b{position:absolute;bottom:-20px;font-size:12px;color:var(--acc)}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:26px;flex-wrap:wrap}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}button.b.g{background:none;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.note{color:var(--mute);min-height:24px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--panel))}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.meta span{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:14px;color:var(--mute)}
+.ta{width:100%;min-height:260px;margin-top:12px;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:12px;padding:16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:4;resize:vertical}
+@media(max-width:760px){.app{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}nav h1,nav .prog,nav .sp{width:100%}nav button{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Patterns"><h1>Pattern Library</h1><div class="note" id="pt"></div><div class="prog"><i id="pb"></i></div><div id="list"></div></nav>
+<main id="main"></main>
+</div>
+<script>
+const P=[
+{n:"Two Pointers",cue:["Sorted array or string","Find a pair or triple with a target","Reverse, palindrome, merge in place"],idea:"Put one pointer at each end (or both at the start). Each step, the comparison tells you which pointer can safely move, so you skip all the pairs you don't need to check.",t:"O(n)",s:"O(1)",
+code:"def two_sum_sorted(a, target):\n    l, r = 0, len(a) - 1\n    while l < r:\n        s = a[l] + a[r]\n        if s == target: return [l, r]\n        if s < target: l += 1   # need bigger\n        else: r -= 1            # need smaller\n    return []",
+ex:["Two Sum II","3Sum","Container With Most Water","Valid Palindrome"],q:["Array is sorted and you need two numbers summing to a target. Best approach?",["Nested loops","Two pointers from both ends","Recursion"],1],viz:"two"},
+{n:"Sliding Window",cue:["Contiguous subarray or substring","Longest, shortest or max sum of size k","Constraint like 'at most k distinct'"],idea:"Keep a window [l, r]. Grow r to take in new items, shrink l when the window breaks the rule. Every element enters and leaves once.",t:"O(n)",s:"O(1) to O(k)",
+code:"def max_sum_k(a, k):\n    w = sum(a[:k]); best = w\n    for r in range(k, len(a)):\n        w += a[r] - a[r - k]   # slide\n        best = max(best, w)\n    return best\n\n# variable window\ndef longest_unique(s):\n    seen, l, best = {}, 0, 0\n    for r, c in enumerate(s):\n        if c in seen and seen[c] >= l: l = seen[c] + 1\n        seen[c] = r\n        best = max(best, r - l + 1)\n    return best",
+ex:["Max Average Subarray","Longest Substring Without Repeating","Minimum Window Substring","Permutation in String"],q:["'Longest substring with at most 2 distinct characters' is a:",["Variable-size sliding window","Binary search","Topological sort"],0],viz:"win"},
+{n:"Fast & Slow Pointers",cue:["Linked list cycle","Find the middle node","Detect a repeated value in a sequence"],idea:"Two pointers move at different speeds. If there is a loop, the fast one laps the slow one. When fast reaches the end, slow is at the middle.",t:"O(n)",s:"O(1)",
+code:"def has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast: return True\n    return False",
+ex:["Linked List Cycle","Middle of Linked List","Happy Number","Find the Duplicate Number"],q:["How do you find the middle of a linked list in one pass?",["Count then walk","Slow +1, fast +2","Reverse it"],1]},
+{n:"Binary Search",cue:["Sorted data or a monotonic yes/no condition","O(log n) is required","'Minimum value that works'"],idea:"Don't only search arrays. Any time answers flip from false to true at one point, you can halve the search space each step, even on the answer range itself.",t:"O(log n)",s:"O(1)",
+code:"def search(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x: return mid\n        if a[mid] < x: lo = mid + 1\n        else: hi = mid - 1\n    return -1\n\n# search on answer: smallest v where ok(v) is True\ndef first_true(lo, hi, ok):\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid): hi = mid\n        else: lo = mid + 1\n    return lo",
+ex:["Binary Search","Search in Rotated Array","Koko Eating Bananas","Capacity to Ship Packages"],q:["'Smallest capacity that ships all packages in D days' is solved by:",["Binary search on the answer","Sorting","BFS"],0],viz:"bin"},
+{n:"Prefix Sum",cue:["Many range-sum queries","Subarray sum equals k","Counting subarrays with a property"],idea:"Precompute running totals so any range sum is prefix[r+1] - prefix[l]. Pair it with a hash map to count subarrays that hit a target in one pass.",t:"O(n)",s:"O(n)",
+code:"def subarray_sum(a, k):\n    count = {0: 1}; cur = ans = 0\n    for x in a:\n        cur += x\n        ans += count.get(cur - k, 0)\n        count[cur] = count.get(cur, 0) + 1\n    return ans",
+ex:["Range Sum Query","Subarray Sum Equals K","Product of Array Except Self","Contiguous Array"],q:["Prefix sums make a range sum query cost:",["O(n)","O(1)","O(log n)"],1]},
+{n:"Hash Map Lookup",cue:["Need to find 'have I seen this?' fast","Counting frequencies","Grouping items by a key"],idea:"Trade memory for time. Store what you've seen (value, count, index) so a nested search becomes one dictionary lookup.",t:"O(n)",s:"O(n)",
+code:"def two_sum(a, target):\n    seen = {}\n    for i, x in enumerate(a):\n        if target - x in seen: return [seen[target - x], i]\n        seen[x] = i\n\ndef group_anagrams(words):\n    g = {}\n    for w in words: g.setdefault(tuple(sorted(w)), []).append(w)\n    return list(g.values())",
+ex:["Two Sum","Group Anagrams","Top K Frequent","Longest Consecutive Sequence"],q:["Unsorted array, find a pair summing to target in O(n):",["Hash map of seen values","Two pointers","Binary search"],0]},
+{n:"Monotonic Stack",cue:["Next greater or smaller element","Daily temperatures, stock span","Largest rectangle in a histogram"],idea:"Keep a stack whose values stay sorted. When a new item breaks the order, pop and resolve every item it answers. Each item is pushed and popped once.",t:"O(n)",s:"O(n)",
+code:"def next_greater(a):\n    res = [-1] * len(a); st = []   # indices\n    for i, x in enumerate(a):\n        while st and a[st[-1]] < x:\n            res[st.pop()] = x\n        st.append(i)\n    return res",
+ex:["Daily Temperatures","Next Greater Element","Largest Rectangle in Histogram","Trapping Rain Water"],q:["'For each day, how many days until a warmer one?' uses:",["Monotonic stack","Heap","Union-Find"],0]},
+{n:"BFS",cue:["Shortest path in an unweighted graph or grid","Level-by-level tree traversal","Minimum number of steps"],idea:"Explore in rings using a queue. The first time you reach a node is the shortest way there. Mark visited when you enqueue, not when you dequeue.",t:"O(V+E)",s:"O(V)",
+code:"from collections import deque\ndef bfs(graph, start):\n    q = deque([start]); seen = {start}; dist = {start: 0}\n    while q:\n        u = q.popleft()\n        for v in graph[u]:\n            if v not in seen:\n                seen.add(v); dist[v] = dist[u] + 1\n                q.append(v)\n    return dist",
+ex:["Binary Tree Level Order","Rotting Oranges","Word Ladder","Shortest Path in Binary Matrix"],q:["Fewest moves in an unweighted maze. Use:",["DFS","BFS","Binary search"],1]},
+{n:"DFS & Backtracking",cue:["Explore all paths, combos, permutations","Connected components, islands","'Generate all' or 'is it possible'"],idea:"Go deep, and undo the last choice when you hit a dead end. The template is choose, explore, un-choose. Prune early to avoid useless branches.",t:"O(b^d)",s:"O(d)",
+code:"def subsets(nums):\n    res, path = [], []\n    def go(i):\n        if i == len(nums):\n            res.append(path[:]); return\n        go(i + 1)              # skip\n        path.append(nums[i])   # choose\n        go(i + 1)              # explore\n        path.pop()             # un-choose\n    go(0); return res",
+ex:["Subsets","Permutations","Number of Islands","N-Queens"],q:["Which step makes backtracking 'back'track?",["Pushing to a queue","Undoing the last choice","Sorting input"],1]},
+{n:"Heap / Top K",cue:["K largest, smallest or most frequent","Repeatedly need the min or max","Merge K sorted lists"],idea:"A heap gives the min (or max) in O(log n). To keep the k largest, hold a min-heap of size k and evict the smallest when it overflows.",t:"O(n log k)",s:"O(k)",
+code:"import heapq\ndef top_k(nums, k):\n    h = []\n    for x in nums:\n        heapq.heappush(h, x)\n        if len(h) > k: heapq.heappop(h)\n    return h   # the k largest",
+ex:["Kth Largest Element","Top K Frequent Elements","Merge K Sorted Lists","Find Median from Data Stream"],q:["To track the k largest numbers, keep a:",["Max-heap of size n","Min-heap of size k","Sorted array"],1]},
+{n:"Intervals",cue:["Meeting rooms, schedules","Merge or insert ranges","Overlap detection"],idea:"Sort by start time. Then sweep: if the next start is at or before the current end, they overlap, so extend the end. Otherwise start a new interval.",t:"O(n log n)",s:"O(n)",
+code:"def merge(iv):\n    iv.sort()\n    out = [iv[0]]\n    for s, e in iv[1:]:\n        if s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out",
+ex:["Merge Intervals","Insert Interval","Meeting Rooms II","Non-overlapping Intervals"],q:["First step in nearly every interval problem:",["Build a graph","Sort by start","Use recursion"],1]},
+{n:"Dynamic Programming",cue:["Optimal count, min cost, max value","Overlapping subproblems","Brute force recursion repeats work"],idea:"Define state (what changes), write the recurrence (how a state builds from smaller ones), set base cases. Cache results (memo) or fill a table (bottom-up).",t:"states x work",s:"O(states)",
+code:"def coin_change(coins, amt):\n    dp = [0] + [float('inf')] * amt   # dp[x] = fewest coins for x\n    for x in range(1, amt + 1):\n        for c in coins:\n            if c <= x: dp[x] = min(dp[x], dp[x - c] + 1)\n    return dp[amt] if dp[amt] != float('inf') else -1",
+ex:["Climbing Stairs","House Robber","Coin Change","Longest Common Subsequence"],q:["The first thing to write for a DP problem is:",["The code loops","The state definition","The test cases"],1]}
+];
+const J={
+"Two Pointers":`int[] twoSumSorted(int[] a, int target) {
+    int l = 0, r = a.length - 1;
+    while (l < r) {
+        int s = a[l] + a[r];
+        if (s == target) return new int[]{l, r};
+        if (s < target) l++;   // need bigger
+        else r--;              // need smaller
+    }
+    return new int[]{};
+}`,
+"Sliding Window":`int maxSumK(int[] a, int k) {
+    int w = 0;
+    for (int i = 0; i < k; i++) w += a[i];
+    int best = w;
+    for (int r = k; r < a.length; r++) {
+        w += a[r] - a[r - k];   // slide
+        best = Math.max(best, w);
+    }
+    return best;
+}
+
+// variable window
+int longestUnique(String s) {
+    Map<Character,Integer> seen = new HashMap<>();
+    int l = 0, best = 0;
+    for (int r = 0; r < s.length(); r++) {
+        char c = s.charAt(r);
+        if (seen.containsKey(c) && seen.get(c) >= l) l = seen.get(c) + 1;
+        seen.put(c, r);
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}`,
+"Fast & Slow Pointers":`boolean hasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}`,
+"Binary Search":`int search(int[] a, int x) {
+    int lo = 0, hi = a.length - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == x) return mid;
+        if (a[mid] < x) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+// search on answer: smallest v where ok(v) is true
+int firstTrue(int lo, int hi, IntPredicate ok) {
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (ok.test(mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}`,
+"Prefix Sum":`int subarraySum(int[] a, int k) {
+    Map<Integer,Integer> count = new HashMap<>();
+    count.put(0, 1);
+    int cur = 0, ans = 0;
+    for (int x : a) {
+        cur += x;
+        ans += count.getOrDefault(cur - k, 0);
+        count.merge(cur, 1, Integer::sum);
+    }
+    return ans;
+}`,
+"Hash Map Lookup":`int[] twoSum(int[] a, int target) {
+    Map<Integer,Integer> seen = new HashMap<>();
+    for (int i = 0; i < a.length; i++) {
+        Integer j = seen.get(target - a[i]);
+        if (j != null) return new int[]{j, i};
+        seen.put(a[i], i);
+    }
+    return new int[]{};
+}
+
+List<List<String>> groupAnagrams(String[] words) {
+    Map<String,List<String>> g = new HashMap<>();
+    for (String w : words) {
+        char[] c = w.toCharArray();
+        Arrays.sort(c);
+        g.computeIfAbsent(new String(c), k -> new ArrayList<>()).add(w);
+    }
+    return new ArrayList<>(g.values());
+}`,
+"Monotonic Stack":`int[] nextGreater(int[] a) {
+    int[] res = new int[a.length];
+    Arrays.fill(res, -1);
+    Deque<Integer> st = new ArrayDeque<>();   // indices
+    for (int i = 0; i < a.length; i++) {
+        while (!st.isEmpty() && a[st.peek()] < a[i])
+            res[st.pop()] = a[i];
+        st.push(i);
+    }
+    return res;
+}`,
+"BFS":`Map<Integer,Integer> bfs(Map<Integer,List<Integer>> g, int start) {
+    Deque<Integer> q = new ArrayDeque<>();
+    Map<Integer,Integer> dist = new HashMap<>();
+    q.add(start);
+    dist.put(start, 0);
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        for (int v : g.getOrDefault(u, List.of())) {
+            if (!dist.containsKey(v)) {   // mark visited on enqueue
+                dist.put(v, dist.get(u) + 1);
+                q.add(v);
+            }
+        }
+    }
+    return dist;
+}`,
+"DFS & Backtracking":`List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+    go(0, nums, new ArrayList<>(), res);
+    return res;
+}
+
+void go(int i, int[] nums, List<Integer> path, List<List<Integer>> res) {
+    if (i == nums.length) { res.add(new ArrayList<>(path)); return; }
+    go(i + 1, nums, path, res);        // skip
+    path.add(nums[i]);                 // choose
+    go(i + 1, nums, path, res);        // explore
+    path.remove(path.size() - 1);      // un-choose
+}`,
+"Heap / Top K":`PriorityQueue<Integer> topK(int[] nums, int k) {
+    PriorityQueue<Integer> h = new PriorityQueue<>();   // min-heap
+    for (int x : nums) {
+        h.add(x);
+        if (h.size() > k) h.poll();   // evict the smallest
+    }
+    return h;   // the k largest
+}`,
+"Intervals":`int[][] merge(int[][] iv) {
+    Arrays.sort(iv, (x, y) -> x[0] - y[0]);
+    List<int[]> out = new ArrayList<>();
+    out.add(iv[0]);
+    for (int i = 1; i < iv.length; i++) {
+        int[] last = out.get(out.size() - 1);
+        if (iv[i][0] <= last[1]) last[1] = Math.max(last[1], iv[i][1]);
+        else out.add(iv[i]);
+    }
+    return out.toArray(new int[0][]);
+}`,
+"Dynamic Programming":`int coinChange(int[] coins, int amt) {
+    int[] dp = new int[amt + 1];
+    Arrays.fill(dp, amt + 1);   // acts as infinity
+    dp[0] = 0;                  // dp[x] = fewest coins for x
+    for (int x = 1; x <= amt; x++)
+        for (int c : coins)
+            if (c <= x) dp[x] = Math.min(dp[x], dp[x - c] + 1);
+    return dp[amt] > amt ? -1 : dp[amt];
+}`};
+const PR={
+"Two Pointers":{t:"Valid Palindrome",d:"Return true if s reads the same forwards and backwards, ignoring case and non-alphanumeric characters.\nExample: \"A man, a plan, a canal: Panama\" -> true",h:"Move l and r inward. Skip any character that is not a letter or digit.",s:`boolean isPalindrome(String s) {\n    // your code\n}`,a:`boolean isPalindrome(String s) {\n    int l = 0, r = s.length() - 1;\n    while (l < r) {\n        while (l < r && !Character.isLetterOrDigit(s.charAt(l))) l++;\n        while (l < r && !Character.isLetterOrDigit(s.charAt(r))) r--;\n        if (Character.toLowerCase(s.charAt(l++)) != Character.toLowerCase(s.charAt(r--))) return false;\n    }\n    return true;\n}`},
+"Sliding Window":{t:"Minimum Size Subarray Sum",d:"Given positive integers and a target, return the smallest length of a contiguous subarray with sum >= target, or 0 if none.\nExample: target=7, [2,3,1,2,4,3] -> 2 (the subarray [4,3])",h:"Grow r and add to the sum. While the sum is enough, record the length and shrink from l.",s:`int minSubArrayLen(int target, int[] a) {\n    // your code\n}`,a:`int minSubArrayLen(int target, int[] a) {\n    int l = 0, sum = 0, best = Integer.MAX_VALUE;\n    for (int r = 0; r < a.length; r++) {\n        sum += a[r];\n        while (sum >= target) {\n            best = Math.min(best, r - l + 1);\n            sum -= a[l++];\n        }\n    }\n    return best == Integer.MAX_VALUE ? 0 : best;\n}`},
+"Fast & Slow Pointers":{t:"Middle of the Linked List",d:"Return the middle node of a singly linked list. If there are two middles, return the second.\nExample: 1->2->3->4->5 -> node 3",h:"When fast cannot move two steps any more, slow is in the middle.",s:`ListNode middleNode(ListNode head) {\n    // your code\n}`,a:`ListNode middleNode(ListNode head) {\n    ListNode slow = head, fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n    return slow;\n}`},
+"Binary Search":{t:"Koko Eating Bananas",d:"piles[i] bananas in each pile. Koko eats k bananas per hour from one pile (a pile finishes in ceil(pile/k) hours). Return the smallest k that finishes all piles within h hours.\nExample: piles=[3,6,7,11], h=8 -> 4",h:"Binary search k from 1 to max(piles). ok(k) is true if total hours <= h.",s:`int minEatingSpeed(int[] piles, int h) {\n    // your code\n}`,a:`int minEatingSpeed(int[] piles, int h) {\n    int lo = 1, hi = 0;\n    for (int p : piles) hi = Math.max(hi, p);\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        long hours = 0;\n        for (int p : piles) hours += (p + mid - 1) / mid;\n        if (hours <= h) hi = mid;\n        else lo = mid + 1;\n    }\n    return lo;\n}`},
+"Prefix Sum":{t:"Range Sum Query",d:"Build a class that answers sumRange(left, right) quickly for many queries on an unchanging array.\nExample: [-2,0,3,-5,2,-1], sumRange(0,2) -> 1",h:"pre[i+1] = pre[i] + a[i]. The answer is pre[right+1] - pre[left].",s:`class NumArray {\n    public NumArray(int[] nums) {\n        // your code\n    }\n    public int sumRange(int left, int right) {\n        // your code\n    }\n}`,a:`class NumArray {\n    int[] pre;\n    public NumArray(int[] nums) {\n        pre = new int[nums.length + 1];\n        for (int i = 0; i < nums.length; i++) pre[i + 1] = pre[i] + nums[i];\n    }\n    public int sumRange(int left, int right) {\n        return pre[right + 1] - pre[left];\n    }\n}`},
+"Hash Map Lookup":{t:"Longest Consecutive Sequence",d:"Given an unsorted array, return the length of the longest run of consecutive integers, in O(n).\nExample: [100,4,200,1,3,2] -> 4 (1,2,3,4)",h:"Put all numbers in a HashSet. Only start counting from a number whose predecessor is not in the set.",s:`int longestConsecutive(int[] nums) {\n    // your code\n}`,a:`int longestConsecutive(int[] nums) {\n    Set<Integer> set = new HashSet<>();\n    for (int x : nums) set.add(x);\n    int best = 0;\n    for (int x : set) {\n        if (set.contains(x - 1)) continue;\n        int len = 1;\n        while (set.contains(x + len)) len++;\n        best = Math.max(best, len);\n    }\n    return best;\n}`},
+"Monotonic Stack":{t:"Daily Temperatures",d:"For each day, return how many days you must wait for a warmer temperature (0 if never).\nExample: [73,74,75,71,69,72,76,73] -> [1,1,4,2,1,1,0,0]",h:"Keep a stack of indices with falling temperatures. A warmer day pops and answers them.",s:`int[] dailyTemperatures(int[] t) {\n    // your code\n}`,a:`int[] dailyTemperatures(int[] t) {\n    int[] res = new int[t.length];\n    Deque<Integer> st = new ArrayDeque<>();\n    for (int i = 0; i < t.length; i++) {\n        while (!st.isEmpty() && t[st.peek()] < t[i]) {\n            int j = st.pop();\n            res[j] = i - j;\n        }\n        st.push(i);\n    }\n    return res;\n}`},
+"BFS":{t:"Binary Tree Level Order Traversal",d:"Return the values of a binary tree level by level, left to right.\nExample: [3,9,20,null,null,15,7] -> [[3],[9,20],[15,7]]",h:"At each round, process exactly queue.size() nodes. They are one level.",s:`List<List<Integer>> levelOrder(TreeNode root) {\n    // your code\n}`,a:`List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> res = new ArrayList<>();\n    if (root == null) return res;\n    Deque<TreeNode> q = new ArrayDeque<>();\n    q.add(root);\n    while (!q.isEmpty()) {\n        int n = q.size();\n        List<Integer> level = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            TreeNode u = q.poll();\n            level.add(u.val);\n            if (u.left != null) q.add(u.left);\n            if (u.right != null) q.add(u.right);\n        }\n        res.add(level);\n    }\n    return res;\n}`},
+"DFS & Backtracking":{t:"Number of Islands",d:"Given a grid of '1' (land) and '0' (water), count the islands. An island is land connected up, down, left or right.",h:"Scan the grid. On land, count one island and sink the whole island with DFS.",s:`int numIslands(char[][] g) {\n    // your code\n}`,a:`int numIslands(char[][] g) {\n    int count = 0;\n    for (int i = 0; i < g.length; i++)\n        for (int j = 0; j < g[0].length; j++)\n            if (g[i][j] == '1') { count++; sink(g, i, j); }\n    return count;\n}\nvoid sink(char[][] g, int i, int j) {\n    if (i < 0 || j < 0 || i >= g.length || j >= g[0].length || g[i][j] != '1') return;\n    g[i][j] = '0';\n    sink(g, i + 1, j); sink(g, i - 1, j); sink(g, i, j + 1); sink(g, i, j - 1);\n}`},
+"Heap / Top K":{t:"Kth Largest Element in an Array",d:"Return the kth largest element (not the kth distinct).\nExample: [3,2,1,5,6,4], k=2 -> 5",h:"Keep a min-heap of size k. Its top is the answer.",s:`int findKthLargest(int[] nums, int k) {\n    // your code\n}`,a:`int findKthLargest(int[] nums, int k) {\n    PriorityQueue<Integer> h = new PriorityQueue<>();\n    for (int x : nums) {\n        h.add(x);\n        if (h.size() > k) h.poll();\n    }\n    return h.peek();\n}`},
+"Intervals":{t:"Meeting Rooms",d:"Given meeting intervals [start, end], return true if one person can attend all of them.\nExample: [[0,30],[5,10],[15,20]] -> false",h:"Sort by start. If any meeting starts before the previous one ends, return false.",s:`boolean canAttend(int[][] iv) {\n    // your code\n}`,a:`boolean canAttend(int[][] iv) {\n    Arrays.sort(iv, (x, y) -> x[0] - y[0]);\n    for (int i = 1; i < iv.length; i++)\n        if (iv[i][0] < iv[i - 1][1]) return false;\n    return true;\n}`},
+"Dynamic Programming":{t:"House Robber",d:"Houses in a row hold money. You cannot rob two adjacent houses. Return the max you can rob.\nExample: [2,7,9,3,1] -> 12",h:"State: best[i] = max loot using the first i houses. best[i] = max(best[i-1], best[i-2] + a[i-1]).",s:`int rob(int[] a) {\n    // your code\n}`,a:`int rob(int[] a) {\n    int prev = 0, cur = 0;\n    for (int x : a) {\n        int next = Math.max(cur, prev + x);\n        prev = cur;\n        cur = next;\n    }\n    return cur;\n}`}
+};
+P.forEach(p=>{p.code=J[p.n];p.pr=PR[p.n]});
+const $=s=>document.querySelector(s);
+function ide(p){
+ const r=p.pr,k="dsa-draft-"+p.n;let v=null;try{v=localStorage.getItem(k)}catch(e){}
+ const el=document.createElement("div");
+ el.innerHTML=`<h3>Try it: ${r.t}</h3><div class="box" style="white-space:pre-wrap;max-width:72ch">${esc(r.d)}</div><textarea class="ta" id="ta" spellcheck="false" aria-label="Java editor"></textarea><div class="ctl" style="margin-top:12px"><button class="b g" id="bh">Hint</button><button class="b g" id="bs">Show solution</button><button class="b g" id="br">Reset</button><button class="b" id="bo">Copy and run in a Java compiler</button></div><div class="note" id="hn">Your code is saved in this browser as you type. Java can't run inside this page, so the last button copies your code and opens an online compiler.</div><pre id="sol" hidden></pre>`;
+ const ta=el.querySelector("#ta"),hn=el.querySelector("#hn"),sol=el.querySelector("#sol");
+ ta.value=v||r.s;
+ ta.oninput=()=>{try{localStorage.setItem(k,ta.value)}catch(e){}};
+ ta.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end")}};
+ el.querySelector("#bh").onclick=()=>hn.textContent="Hint: "+r.h;
+ el.querySelector("#bs").onclick=()=>{sol.hidden=!sol.hidden;sol.textContent=r.a};
+ el.querySelector("#br").onclick=()=>{ta.value=r.s;ta.oninput()};
+ el.querySelector("#bo").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}hn.textContent=ok?"Copied. Paste it into the compiler and wrap it in a class with a main method to test.":"Copy blocked here. Select the code in the editor and copy it manually.";window.open("https://onecompiler.com/java","_blank","noopener")};
+ return el}
+let cur=0,done={},scr={};
+try{done=JSON.parse(localStorage.getItem("dsa-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("dsa-done",JSON.stringify(done))}catch(e){}};
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function frames(k){
+ if(k==="two"){const a=[1,3,4,6,8,11,15],T=14,f=[];let l=0,r=6;while(l<r){const s=a[l]+a[r];f.push({a,m:{[l]:"L",[r]:"R"},p:[l,r],n:`${a[l]} + ${a[r]} = ${s}. `+(s==T?"Match! Target is "+T:s<T?"Too small, move L right":"Too big, move R left"),ok:s==T});if(s==T)break;s<T?l++:r--}return{f,h:"Find a pair that sums to 14"}}
+ if(k==="win"){const a=[2,1,5,1,3,2,9,1],K=3,f=[];let w=0,b=0;for(let r=0;r<a.length;r++){w+=a[r];if(r>=K)w-=a[r-K];if(r>=K-1){b=Math.max(b,w);f.push({a,m:{},inn:[r-K+1,r-K+2,r],n:`Window sum = ${w}. Best so far = ${b}. Add one on the right, drop one on the left.`})}}return{f,h:"Max sum of any 3 consecutive items"}}
+ const a=[2,5,8,12,16,23,38,56,72],x=23,f=[];let lo=0,hi=8;while(lo<=hi){const mid=(lo+hi)>>1;f.push({a,m:{[lo]:"lo",[hi]:"hi",[mid]:"mid"},p:[mid],out:a.map((_,i)=>i).filter(i=>i<lo||i>hi),n:`mid = ${a[mid]}. `+(a[mid]==x?"Found it!":a[mid]<x?"Too small, discard the left half":"Too big, discard the right half"),ok:a[mid]==x});if(a[mid]==x)break;a[mid]<x?lo=mid+1:hi=mid-1}return{f,h:"Find 23 in a sorted array"}}
+
+function viz(k){
+ const d=frames(k);let i=0;
+ const el=document.createElement("div");el.innerHTML=`<h3>Watch it run: ${d.h}</h3><div class="box"><div class="viz" id="vz"></div><div class="note" id="vn"></div><div class="ctl"><button class="b g" id="pv">Back</button><button class="b" id="nx">Next step</button></div></div>`;
+ const draw=()=>{const fr=d.f[i];el.querySelector("#vz").innerHTML=fr.a.map((v,j)=>`<div class="cell ${fr.inn&&fr.inn.includes(j)?"in":""} ${fr.p&&fr.p.includes(j)?(fr.ok?"found":"p"):""} ${fr.out&&fr.out.includes(j)?"out":""}">${v}${fr.m[j]?`<b>${fr.m[j]}</b>`:""}</div>`).join("");el.querySelector("#vn").textContent=`Step ${i+1} of ${d.f.length}: ${fr.n}`};
+ el.querySelector("#nx").onclick=()=>{i=(i+1)%d.f.length;draw()};el.querySelector("#pv").onclick=()=>{i=(i-1+d.f.length)%d.f.length;draw()};draw();return el}
+
+function render(){
+ $("#list").innerHTML=P.map((p,i)=>`<button class="${i===cur?"on":""} ${done[p.n]?"done":""}" onclick="go(${i})"><span class="dot"></span>${p.n}</button>`).join("")+`<div class="sp"></div><button class="${cur===-1?"on":""}" onclick="go(-1)">Which pattern?</button>`;
+ const c=Object.keys(done).length;$("#pt").textContent=`${c} of ${P.length} learned`;$("#pb").style.width=c/P.length*100+"%";
+ const m=$("#main");
+ if(cur===-1)return drill(m);
+ const p=P[cur];
+ m.innerHTML=`<h2>${p.n}</h2><div class="meta"><span>Time ${p.t}</span><span>Space ${p.s}</span></div>
+ <h3>Spot it when you see</h3><div class="box"><ul>${p.cue.map(c=>`<li>${c}</li>`).join("")}</ul></div>
+ <h3>The idea</h3><p style="max-width:68ch;margin:0">${p.idea}</p>
+ <div id="vzone"></div>
+ <h3>Template (Java)</h3><pre>${esc(p.code)}</pre>
+ <h3>Practice problems</h3><div class="meta">${p.ex.map(e=>`<span>${e}</span>`).join("")}</div>
+ <div id="ide"></div>
+ <h3>Quick check</h3><div class="box"><div>${p.q[0]}</div><div id="qo"></div><div class="note" id="qf"></div></div>
+ <div class="ctl" style="margin-top:28px"><button class="b" id="dn">${done[p.n]?"Mark as not learned":"Mark as learned"}</button>${cur<P.length-1?`<button class="b g" onclick="go(${cur+1})">Next pattern</button>`:""}</div>`;
+ if(p.viz)$("#vzone").appendChild(viz(p.viz));
+ $("#ide").appendChild(ide(p));
+ $("#qo").innerHTML=p.q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===p.q[2];b.classList.add(ok?"ok":"no");$("#qf").textContent=ok?"Correct.":"Not quite. Try another option.";if(ok){done[p.n]=1;save();setTimeout(render2,700)}});
+ $("#dn").onclick=()=>{done[p.n]?delete done[p.n]:done[p.n]=1;save();render()};
+}
+function render2(){const y=scrollY;render();scrollTo(0,y)}
+
+function drill(m){
+ const p=P[Math.floor(Math.random()*P.length)],c=p.cue[Math.floor(Math.random()*p.cue.length)];
+ const opts=[p.n,...P.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.n)].sort(()=>Math.random()-.5);
+ m.innerHTML=`<h2>Which pattern?</h2><p class="tag">Read the clue, pick the pattern. This is the skill interviews test.</p><div class="box"><h3 style="margin-top:0">"${c}"</h3><div id="qo">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div><div class="note" id="qf"></div></div><div class="ctl"><button class="b" onclick="go(-1)">New clue</button></div>`;
+ m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.textContent===p.n;b.classList.add(ok?"ok":"no");$("#qf").textContent=ok?"Correct!":"Not quite. This clue points to "+p.n+".";if(!ok)m.querySelectorAll(".opt").forEach(x=>{if(x.textContent===p.n)x.classList.add("ok")})});
+}
+function go(i){cur=i;render();scrollTo(0,0)}
+render();
+</script>
+</body>
+</html>
